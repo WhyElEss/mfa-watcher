@@ -1,0 +1,11 @@
+# Test image: the production image plus pytest and the tests. Built and run on the Pi by
+# tests/run-on-pi.sh, always with --network none, so nothing can reach Telegram or the site.
+ARG BASE=mfa-watcher:test-prod
+FROM ${BASE}
+USER root
+RUN pip install --no-cache-dir pytest==9.2.0
+COPY tests ./tests
+COPY ops ./ops
+USER 10001
+ENV IN_IMAGE=1 PYTHONDONTWRITEBYTECODE=1
+CMD ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"]

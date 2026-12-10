@@ -1,0 +1,15 @@
+services:
+  mfa-watcher:
+    build: .
+    container_name: mfa-watcher
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: America/Toronto
+    volumes:
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "3"
