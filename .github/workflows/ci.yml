@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The same steps as tests/run-on-pi.sh: the production image, the test
+      # image on top of it (Dockerfile.test, BASE=mfa-watcher:test-prod), and
+      # the tests run in it with no network, so nothing reaches Telegram or the
+      # site. The smoke test (SMOKE=1) goes online and stays a manual step.
+      - name: Build the production image
+        run: docker build -t mfa-watcher:test-prod .
+      - name: Build the test image
+        run: docker build -f Dockerfile.test -t mfa-watcher:test .
+      - name: Tests
+        run: docker run --rm --network none mfa-watcher:test
