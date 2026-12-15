@@ -87,7 +87,8 @@ after the daily check, so each bundle holds that day's result. **The Pi pulls** 
 NAT, so the VPS cannot reach it.
 
 - Pi: `~/cron-tasks/mfa-backup.sh` (cron, with `MFA_BACKUP_REMOTE=root@<vps>` and `NTFY_TOPIC` on the
-  crontab line; log beside it), bundles in `~/mfa-backups/mfa-watcher-<stamp>Z`,
+  crontab line, plus `NTFY_URL` if not ntfy.sh and `NTFY_HOST` to put the box name in the title;
+  log beside it), bundles in `~/mfa-backups/mfa-watcher-<stamp>Z`,
   mode 700, **8 kept** (one weekly-report cycle plus a day), ~80 KB each. The privacy policy promises
   that backup copies are gone within 10 days of unsubscribing, so do not raise this past ~8. ntfy alert on failure, same topic as the box's other cron scripts.
 - Both scripts are kept in `ops/` here too, so the Mac copy is the reference if a box is rebuilt.

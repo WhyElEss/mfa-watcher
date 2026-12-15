@@ -42,8 +42,8 @@ notify() {
     # An alert that never arrives is worse than none: say what happened, never
     # where. Same one-liner the other cron scripts on this box use.
     if [ -n "${NTFY_TOPIC:-}" ]; then
-        curl -fsS -m 20 -H "Title: mfa-watcher backup" -d "$1" \
-             "https://ntfy-me.com/$NTFY_TOPIC" >/dev/null 2>&1 \
+        curl -fsS -m 20 --retry 2 --retry-delay 10 -H "Title: ${NTFY_HOST:+$NTFY_HOST: }mfa-watcher backup" -d "$1" \
+             "${NTFY_URL:-https://ntfy.sh}/$NTFY_TOPIC" >/dev/null 2>&1 \
           || echo "!! could not send the failure notification either"
     fi
 }
