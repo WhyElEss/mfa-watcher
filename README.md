@@ -139,6 +139,9 @@ The Mac has no Docker, so the tests run on the Pi, inside the production image p
 `tests/test_backup.py` runs both backup scripts for real with fake docker, ssh and curl.
 Never run the test image with the real `.env`: two pollers on one token both get 409.
 
+GitHub Actions (`.github/workflows/ci.yml`) runs the same steps on every push to `main` and on
+pull requests: it builds both images and runs pytest with no network. The live smoke test stays manual.
+
 ## Configuration
 
 `.env` (see `.env.example`): `TELEGRAM_BOT_TOKEN`, `ADMIN_CHAT_ID`, and the optional `CHECK_AT`,
